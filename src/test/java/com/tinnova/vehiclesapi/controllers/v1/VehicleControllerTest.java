@@ -24,10 +24,10 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tinnova.vehiclesapi.dtos.v1.VehicleResponseDTO;
 import com.tinnova.vehiclesapi.entities.Vehicle;
-import com.tinnova.vehiclesapi.exceptions.ResourceNotFoundException;
+import com.tinnova.vehiclesapi.exceptions.VehicleNotFoundException;
 import com.tinnova.vehiclesapi.services.v1.VehicleService;
 
-@WebMvcTest(VehicleController.class)
+@WebMvcTest(VehiclesController.class)
 @ActiveProfiles("test")
 @Import(com.tinnova.vehiclesapi.handlers.GlobalExceptionHandler.class)
 class VehicleControllerTest {
@@ -113,7 +113,7 @@ class VehicleControllerTest {
 
     @Test
     void findById_WhenVehicleNotFound_ShouldReturnNotFound() throws Exception {
-        when(vehicleService.findById(999L)).thenThrow(new ResourceNotFoundException("Vehicle not found with id: 999"));
+        when(vehicleService.findById(999L)).thenThrow(new VehicleNotFoundException(999l));
 
         mockMvc
             .perform(get("/api/v1/vehicles/999"))

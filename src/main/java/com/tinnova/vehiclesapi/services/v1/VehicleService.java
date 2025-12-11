@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.tinnova.vehiclesapi.dtos.v1.VehicleRequestDTO;
 import com.tinnova.vehiclesapi.entities.Vehicle;
-import com.tinnova.vehiclesapi.exceptions.ResourceNotFoundException;
+import com.tinnova.vehiclesapi.exceptions.VehicleNotFoundException;
 import com.tinnova.vehiclesapi.repositories.VehicleRepository;
 
 import org.springframework.transaction.annotation.Transactional;
@@ -47,7 +47,7 @@ public class VehicleService {
         return
             vehicleRepository.findById(id)
             .orElseThrow(() ->
-                new ResourceNotFoundException("Vehicle not found with id: " + id)
+                new VehicleNotFoundException(id)
             );
     }
 

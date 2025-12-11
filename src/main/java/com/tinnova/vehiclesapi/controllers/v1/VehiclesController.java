@@ -17,7 +17,7 @@ import com.tinnova.vehiclesapi.services.v1.VehicleService;
 
 @RestController
 @RequestMapping("/api/v1/vehicles")
-public class VehicleController {
+public class VehiclesController {
 
     @Autowired
     private VehicleService vehicleService;
