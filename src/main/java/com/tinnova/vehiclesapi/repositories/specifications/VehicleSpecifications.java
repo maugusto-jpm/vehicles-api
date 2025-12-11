@@ -43,7 +43,10 @@ public class VehicleSpecifications {
     }
 
     private static <T> Specification<Vehicle> whenPresent(T value, Function<T, Specification<Vehicle>> specBuilder) {
-        return Optional.ofNullable(value).map(specBuilder).orElse(null);
+        return
+            Optional.ofNullable(value)
+            .map(specBuilder)
+            .orElse((root, query, cb) -> null);
     }
 
 }
