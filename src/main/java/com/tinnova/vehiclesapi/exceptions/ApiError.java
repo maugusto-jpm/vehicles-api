@@ -16,15 +16,4 @@ public class ApiError {
     private String path;
     private List<FieldErrorDetail> details;
 
-    public ApiError(int status, String error, String path) {
-        this.status = status;
-        this.error = error;
-        this.path = path;
-    }
-
-    public ApiError(int status, String error, String path, List<FieldErrorDetail> details) {
-        this(status, error, path);
-        this.details = details;
-    }
-
 }

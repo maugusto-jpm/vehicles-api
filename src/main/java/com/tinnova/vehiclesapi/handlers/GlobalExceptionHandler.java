@@ -23,11 +23,10 @@ public class GlobalExceptionHandler {
         HttpServletRequest request
     ) {
 
-        ApiError error = new ApiError(
-            HttpStatus.NOT_FOUND.value(),
-            ex.getMessage(),
-            request.getRequestURI()
-        );
+        ApiError error = new ApiError();
+        error.setStatus(HttpStatus.NOT_FOUND.value());
+        error.setError(ex.getMessage());
+        error.setPath(request.getRequestURI());
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
@@ -45,12 +44,11 @@ public class GlobalExceptionHandler {
             .map(err -> new FieldErrorDetail(err.getField(), err.getDefaultMessage()))
             .toList();
 
-        ApiError error = new ApiError(
-            HttpStatus.BAD_REQUEST.value(),
-            "Validation failed",
-            request.getRequestURI(),
-            details
-        );
+        ApiError error = new ApiError();
+        error.setStatus(HttpStatus.BAD_REQUEST.value());
+        error.setError("Validation failed");
+        error.setPath(request.getRequestURI());
+        error.setDetails(details);
 
         return ResponseEntity.badRequest().body(error);
     }
@@ -60,11 +58,10 @@ public class GlobalExceptionHandler {
             Exception ex,
             HttpServletRequest request) {
 
-        ApiError error = new ApiError(
-            HttpStatus.INTERNAL_SERVER_ERROR.value(),
-            "Unexpected error",
-            request.getRequestURI()
-        );
+        ApiError error = new ApiError();
+        error.setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
+        error.setError("Unexpected error");
+        error.setPath(request.getRequestURI());
 
         ex.printStackTrace();
 
