@@ -20,4 +20,4 @@ WORKDIR /app
 
 COPY --from=build /app/target/vehicles-api.jar vehicles-api.jar
 
-CMD ["java", "-jar", "vehicles-api.jar"]
+CMD ["java", "-Dspring.profiles.active=prod", "-jar", "vehicles-api.jar"]
