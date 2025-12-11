@@ -34,7 +34,7 @@ public class Vehicle {
     private String color;
     private Integer year;
     private BigDecimal price;
-    private Boolean deleted = false;
+    private boolean deleted = false;
 
     @Column(updatable = false)
     private OffsetDateTime createdAt;
